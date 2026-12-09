@@ -152,7 +152,7 @@ function SmallWidget(props: WidgetDataProps & { displayWidth?: number; displayHe
     hasNext: !!nextItem,
   }
   const compactLayout = smallWidgetLayout(displayWidth, displayHeight, options)
-  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 15)
+  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 13)
     ? smallWidgetLayout(displayWidth, displayHeight, { ...options, preferThreeLines: true })
     : compactLayout
   const locale = widgetRuntimeLocale()
@@ -193,8 +193,10 @@ function SmallDueItem({
   locale: string
   now: Date
 }) {
-  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 17 : 15
-  const titleHeight = Math.max(1, Math.floor(layout.titleHeight / layout.titleLines) - 3)
+  // Retain the short-title cutoff so titles that already used the smaller
+  // size also become smaller with this adjustment.
+  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 15 : 13
+  const titleFontLimit = Math.max(1, Math.floor(layout.titleHeight / layout.titleLines) - 5)
   const preview = layout.previewHeight > 0 ? nextItem : undefined
   return <VStack key={widgetItemIdentity(item)}
     alignment="leading" spacing={layout.gap}
@@ -206,7 +208,7 @@ function SmallDueItem({
       <ListCompletionIcon item={item} hitSize={layout.hitSize} symbolSize={layout.symbolSize}
         symbolInset={layout.symbolInset} />
       <Link url={itemURL(item)}>
-        <Text font={Math.max(1, Math.min(titleFont, titleHeight) - 1)} fontWeight="semibold" lineLimit={layout.titleLines}
+        <Text font={Math.min(titleFont, titleFontLimit)} fontWeight="semibold" lineLimit={layout.titleLines}
           minScaleFactor={0.85} truncationMode="tail" multilineTextAlignment="leading"
           frame={{ maxWidth: "infinity", height: layout.titleHeight, alignment: "leading" }} contentShape="rect">
           {item.title}

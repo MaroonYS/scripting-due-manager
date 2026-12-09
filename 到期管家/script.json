@@ -7,13 +7,13 @@
   },
   "icon": "calendar.badge.clock",
   "color": "rgba(255, 115, 64, 1)",
-  "version": "3.8.14",
-  "description": "A brighter red heading in the small widget’s dark appearance.",
+  "version": "3.8.15",
+  "description": "Smaller current-item titles in the small widget.",
   "localizedDescriptions": {
-    "en": "The first-row heading in the small widget uses a brighter red in dark appearance.",
-    "zh": "调亮小号组件深色外观下的首行主题红色。",
-    "zh-Hans": "调亮小号组件深色外观下的首行主题红色。",
-    "zh-Hant": "調亮小型小工具深色外觀下的首行主題紅色。"
+    "en": "The small widget’s second-row item title uses a smaller font. Short titles use up to 15 points and long titles use 13 points, with smaller sizes when height is limited. Wrapping estimates use the adjusted long-title size.",
+    "zh": "缩小小号组件第二行事项标题。短标题最高 15 点、长标题 13 点，高度受限时进一步缩小，并按新字号计算长标题换行。",
+    "zh-Hans": "缩小小号组件第二行事项标题。短标题最高 15 点、长标题 13 点，高度受限时进一步缩小，并按新字号计算长标题换行。",
+    "zh-Hant": "縮小小型小工具第二行事項標題。短標題最高 15 點、長標題 13 點，高度受限時進一步縮小，並按新字級計算長標題換行。"
   },
   "remoteResource": {
     "url": "https://github.com/MaroonYS/scripting-due-manager/releases/latest/download/due-manager.scripting",
