@@ -152,7 +152,7 @@ function SmallWidget(props: WidgetDataProps & { displayWidth?: number; displayHe
     hasNext: !!nextItem,
   }
   const compactLayout = smallWidgetLayout(displayWidth, displayHeight, options)
-  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 13)
+  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 11)
     ? smallWidgetLayout(displayWidth, displayHeight, { ...options, preferThreeLines: true })
     : compactLayout
   const locale = widgetRuntimeLocale()
@@ -195,7 +195,7 @@ function SmallDueItem({
 }) {
   // Retain the short-title cutoff so titles that already used the smaller
   // size also become smaller with this adjustment.
-  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 15 : 13
+  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 13 : 11
   const titleFontLimit = Math.max(1, Math.floor(layout.titleHeight / layout.titleLines) - 5)
   const preview = layout.previewHeight > 0 ? nextItem : undefined
   return <VStack key={widgetItemIdentity(item)}

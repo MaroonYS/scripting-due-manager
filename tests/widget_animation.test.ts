@@ -310,8 +310,8 @@ test("small headline uses the reclaimed left gutter to keep a fitting title and 
   const oldTitleWidth = width - 2 * plan.padding - plan.hitSize
   assert.equal(plan.titleWidth, oldTitleWidth + 8)
   const title = Array.from({ length: 30 }, (_, i) => "宽".repeat(i + 1)).find(candidate =>
-    !layout.widgetTitleFitsOneLine(candidate, oldTitleWidth * 1.85, 13)
-    && layout.widgetTitleFitsOneLine(candidate, plan.titleWidth * 1.85, 13))
+    !layout.widgetTitleFitsOneLine(candidate, oldTitleWidth * 1.85, 11)
+    && layout.widgetTitleFitsOneLine(candidate, plan.titleWidth * 1.85, 11))
   assert.ok(title, "fixture fits two lines only with the reclaimed width")
   const current = item("wrapped", { title, note: "Retain my detail" })
   const next = item("preview", { title: "Optional preview" })
@@ -322,18 +322,18 @@ test("small headline uses the reclaimed left gutter to keep a fitting title and 
   assertCurrentControls(tree, [current])
 })
 
-test("small item titles shrink by one point while preserving their compact font classification", () => {
+test("small item titles use 13 and 11 points while preserving their compact font classification", () => {
   const env = harness()
   const plan = layout.smallWidgetLayout(141, 141, { hasDetail: true })
   const borderlineTitle = Array.from({ length: 30 }, (_, i) => "宽".repeat(i + 1)).find(candidate =>
-    layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 15)
+    layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 13)
     && !layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 17))
   assert.ok(borderlineTitle, "fixture retains the smaller font even when the reduced large font could fit")
   const cases = [
-    { title: "缴费", size: 15, lines: 2 },
-    { title: "出门以后核对最近所有的停车缴费时间和停车记录", size: 13, lines: 3 },
-    { title: "缴费", size: 14, lines: 3, height: 180 },
-    { title: borderlineTitle, size: 13, lines: 2 },
+    { title: "缴费", size: 13, lines: 2 },
+    { title: "出门以后核对最近所有的停车缴费时间和停车记录", size: 11, lines: 3 },
+    { title: "缴费", size: 13, lines: 3, height: 180 },
+    { title: borderlineTitle, size: 11, lines: 2 },
   ]
   for (const { title, size, lines, height = 141 } of cases) {
     const a = item("title-size", { title, note: "Trip list" })
