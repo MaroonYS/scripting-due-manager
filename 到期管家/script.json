@@ -7,13 +7,13 @@
   },
   "icon": "calendar.badge.clock",
   "color": "rgba(255, 115, 64, 1)",
-  "version": "3.8.16",
-  "description": "Smaller current-item titles in the small widget.",
+  "version": "3.8.17",
+  "description": "Larger item titles across Home Screen widget sizes.",
   "localizedDescriptions": {
-    "en": "The small widget’s second-row item title uses 13 points for short titles and 11 points for long titles, with smaller sizes when height is limited. Wrapping estimates use the adjusted long-title size.",
-    "zh": "小号组件第二行事项标题改为短标题 13 点、长标题 11 点，高度受限时进一步缩小，并按新字号计算长标题换行。",
-    "zh-Hans": "小号组件第二行事项标题改为短标题 13 点、长标题 11 点，高度受限时进一步缩小，并按新字号计算长标题换行。",
-    "zh-Hant": "小型小工具第二行事項標題改為短標題 13 點、長標題 11 點，高度受限時進一步縮小，並按新字級計算長標題換行。"
+    "en": "Item titles increase by one point across Home Screen widget sizes. Small titles use 14 or 12 points, medium titles 15 points, and large and portrait extra-large titles 16 points. Smaller sizes apply when height is limited.",
+    "zh": "各尺寸桌面小组件的事项标题增大 1 点。小号短标题 14 点、长标题 12 点，中号 15 点，大号及竖向超大号 16 点，高度受限时进一步缩小。",
+    "zh-Hans": "各尺寸桌面小组件的事项标题增大 1 点。小号短标题 14 点、长标题 12 点，中号 15 点，大号及竖向超大号 16 点，高度受限时进一步缩小。",
+    "zh-Hant": "各尺寸桌面小工具的事項標題增大 1 點。小型短標題 14 點、長標題 12 點，中型 15 點，大型及直向超大型 16 點，高度受限時進一步縮小。"
   },
   "remoteResource": {
     "url": "https://github.com/MaroonYS/scripting-due-manager/releases/latest/download/due-manager.scripting",

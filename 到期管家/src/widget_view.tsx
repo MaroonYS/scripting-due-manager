@@ -152,7 +152,7 @@ function SmallWidget(props: WidgetDataProps & { displayWidth?: number; displayHe
     hasNext: !!nextItem,
   }
   const compactLayout = smallWidgetLayout(displayWidth, displayHeight, options)
-  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 11)
+  const layout = item && compactLayout.titleLines === 2 && !widgetTitleFitsOneLine(item.title, compactLayout.titleWidth * 1.85, 12)
     ? smallWidgetLayout(displayWidth, displayHeight, { ...options, preferThreeLines: true })
     : compactLayout
   const locale = widgetRuntimeLocale()
@@ -193,9 +193,8 @@ function SmallDueItem({
   locale: string
   now: Date
 }) {
-  // Retain the short-title cutoff so titles that already used the smaller
-  // size also become smaller with this adjustment.
-  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 13 : 11
+  // Keep short and long titles in their existing groups as their sizes change.
+  const titleFont = widgetTitleFitsOneLine(item.title, layout.titleWidth, 17) ? 14 : 12
   const titleFontLimit = Math.max(1, Math.floor(layout.titleHeight / layout.titleLines) - 5)
   const preview = layout.previewHeight > 0 ? nextItem : undefined
   return <VStack key={widgetItemIdentity(item)}
@@ -461,7 +460,7 @@ function DueItemRow({ item, roomy, layout, locale, now }: {
   now: Date
 }) {
   const { hitSize, rowHeight } = layout
-  const titleFont = Math.min(roomy ? 15 : 14, Math.max(1, rowHeight - 4))
+  const titleFont = Math.min(roomy ? 16 : 15, Math.max(1, rowHeight - 4))
   const twoLines = rowHeight >= (roomy ? 38 : 35)
   const supportingText = listItemSupportingText(item)
   const date = formatWidgetDate(widgetItemDateKey(item), locale, { now })

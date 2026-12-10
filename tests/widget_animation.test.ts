@@ -310,8 +310,8 @@ test("small headline uses the reclaimed left gutter to keep a fitting title and 
   const oldTitleWidth = width - 2 * plan.padding - plan.hitSize
   assert.equal(plan.titleWidth, oldTitleWidth + 8)
   const title = Array.from({ length: 30 }, (_, i) => "宽".repeat(i + 1)).find(candidate =>
-    !layout.widgetTitleFitsOneLine(candidate, oldTitleWidth * 1.85, 11)
-    && layout.widgetTitleFitsOneLine(candidate, plan.titleWidth * 1.85, 11))
+    !layout.widgetTitleFitsOneLine(candidate, oldTitleWidth * 1.85, 12)
+    && layout.widgetTitleFitsOneLine(candidate, plan.titleWidth * 1.85, 12))
   assert.ok(title, "fixture fits two lines only with the reclaimed width")
   const current = item("wrapped", { title, note: "Retain my detail" })
   const next = item("preview", { title: "Optional preview" })
@@ -322,18 +322,18 @@ test("small headline uses the reclaimed left gutter to keep a fitting title and 
   assertCurrentControls(tree, [current])
 })
 
-test("small item titles use 13 and 11 points while preserving their compact font classification", () => {
+test("small item titles use 14 and 12 points while preserving their compact font classification", () => {
   const env = harness()
   const plan = layout.smallWidgetLayout(141, 141, { hasDetail: true })
   const borderlineTitle = Array.from({ length: 30 }, (_, i) => "宽".repeat(i + 1)).find(candidate =>
-    layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 13)
+    layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 14)
     && !layout.widgetTitleFitsOneLine(candidate, plan.titleWidth, 17))
   assert.ok(borderlineTitle, "fixture retains the smaller font even when the reduced large font could fit")
   const cases = [
-    { title: "缴费", size: 13, lines: 2 },
-    { title: "出门以后核对最近所有的停车缴费时间和停车记录", size: 11, lines: 3 },
-    { title: "缴费", size: 13, lines: 3, height: 180 },
-    { title: borderlineTitle, size: 11, lines: 2 },
+    { title: "缴费", size: 14, lines: 2 },
+    { title: "出门以后核对最近所有的停车缴费时间和停车记录", size: 12, lines: 3 },
+    { title: "缴费", size: 14, lines: 3, height: 180 },
+    { title: borderlineTitle, size: 12, lines: 2 },
   ]
   for (const { title, size, lines, height = 141 } of cases) {
     const a = item("title-size", { title, note: "Trip list" })
@@ -391,12 +391,15 @@ test("agenda keeps a wide title and reflows date and real time below it when the
   for (const family of ["systemMedium", "systemLarge", "systemExtraLargePortrait"] as const) {
     const height = family === "systemMedium" ? 162 : 360
     const compact = env.render(family, [a], 1, {}, height, 154)
+    const expectedFont = family === "systemMedium" ? 15 : 16
+    assert.equal(titleNode(compact, a).props.font, expectedFont)
     assert.equal(titleNode(compact, a).props.fixedSize, undefined)
     const date = localization.formatWidgetDate(a.dueDate, "en-GB")
     const time = localization.formatWidgetItemTime(a, "en-GB")
     assert.ok(texts(row(compact, a)).includes([date, time].join(" · ")))
     assert.doesNotMatch(texts(row(compact, a)), /Optional metadata/)
     const wide = env.render(family, [a], 1, {}, height, 396)
+    assert.equal(titleNode(wide, a).props.font, expectedFont)
     const geometry = layout.agendaWidgetLayout(family, 396, height, { itemCount: 1 })
     assert.ok(nodes(row(wide, a)).some(node => node.props.frame?.width === geometry.metadataWidth))
     assert.ok(geometry.titleWidth > geometry.metadataWidth)
